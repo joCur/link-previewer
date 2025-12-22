@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Decorative stars -->
+  <circle cx="12" cy="14" r="1" fill="#94a3b8" opacity="0.6"/>
+  <circle cx="52" cy="18" r="1.5" fill="#94a3b8" opacity="0.5"/>
+  <circle cx="48" cy="48" r="1" fill="#94a3b8" opacity="0.4"/>
+  <circle cx="16" cy="50" r="1.2" fill="#94a3b8" opacity="0.5"/>
+
+  <!-- Link chain icon - two interlocking links -->
+  <g filter="url(#glow)">
+    <!-- First link -->
+    <path d="M20 28 Q20 22, 26 22 L34 22 Q40 22, 40 28 L40 28 Q40 34, 34 34 L30 34"
+          fill="none" stroke="url(#linkGrad)" stroke-width="5" stroke-linecap="round"/>
+    <!-- Second link -->
+    <path d="M44 36 Q44 42, 38 42 L30 42 Q24 42, 24 36 L24 36 Q24 30, 30 30 L34 30"
+          fill="none" stroke="url(#glowGrad)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Eye/lens overlay suggesting "preview" -->
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+</svg>

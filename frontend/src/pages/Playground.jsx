@@ -73,15 +73,29 @@ export default function Playground() {
 
   return (
     <div className="playground">
-      <h1>API Playground</h1>
-      <p>Test the metadata extraction API with your API key.</p>
+      <div className="playground-header">
+        <div>
+          <h1>API Playground</h1>
+          <p>Test the metadata extraction API with your API key in real-time.</p>
+        </div>
+      </div>
 
       <div className="playground-grid">
         <div className="playground-form">
-          <h2>Request</h2>
+          <div className="card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24">
+              <path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <h2>Request</h2>
+          </div>
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="apiKeyInput">API Key</label>
+              <label htmlFor="apiKeyInput">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16" style={{ verticalAlign: 'middle', marginRight: '6px' }}>
+                  <path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                API Key
+              </label>
               <input
                 type="password"
                 id="apiKeyInput"
@@ -90,11 +104,20 @@ export default function Playground() {
                 placeholder="Paste your full API key here"
                 required
               />
-              <small>Your API keys: {apiKeys.map(k => k.key_prefix + '...').join(', ') || 'None'}</small>
+              <small>
+                Your keys: {apiKeys.length > 0
+                  ? apiKeys.map(k => k.key_prefix + '...').join(', ')
+                  : 'No keys found'}
+              </small>
             </div>
 
             <div className="form-group">
-              <label htmlFor="url">URL to Extract</label>
+              <label htmlFor="url">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16" style={{ verticalAlign: 'middle', marginRight: '6px' }}>
+                  <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                URL to Extract
+              </label>
               <input
                 type="url"
                 id="url"
@@ -105,30 +128,37 @@ export default function Playground() {
               />
             </div>
 
-            <div className="form-group checkbox">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={includeJsonLd}
-                  onChange={(e) => setIncludeJsonLd(e.target.checked)}
-                />
-                Include JSON-LD data
-              </label>
-            </div>
+            <div className="form-options">
+              <div className="form-group checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={includeJsonLd}
+                    onChange={(e) => setIncludeJsonLd(e.target.checked)}
+                  />
+                  <span className="checkbox-label">Include JSON-LD data</span>
+                </label>
+              </div>
 
-            <div className="form-group checkbox">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={skipCache}
-                  onChange={(e) => setSkipCache(e.target.checked)}
-                />
-                Skip cache (fetch fresh data)
-              </label>
+              <div className="form-group checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={skipCache}
+                    onChange={(e) => setSkipCache(e.target.checked)}
+                  />
+                  <span className="checkbox-label">Skip cache (fetch fresh)</span>
+                </label>
+              </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="customSelectors">Custom CSS Selectors (JSON)</label>
+              <label htmlFor="customSelectors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16" style={{ verticalAlign: 'middle', marginRight: '6px' }}>
+                  <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Custom CSS Selectors (JSON)
+              </label>
               <textarea
                 id="customSelectors"
                 value={customSelectors}
@@ -138,16 +168,38 @@ export default function Playground() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-              {loading ? 'Extracting...' : 'Extract Metadata'}
+            <button type="submit" className="btn btn-primary btn-block btn-large" disabled={loading}>
+              {loading ? (
+                <>
+                  <span className="btn-spinner"></span>
+                  Extracting...
+                </>
+              ) : (
+                <>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Extract Metadata
+                </>
+              )}
             </button>
           </form>
 
-          {error && <div className="error-message">{error}</div>}
+          {error && <div className="error-message" style={{ marginTop: 'var(--space-4)' }}>{error}</div>}
         </div>
 
         <div className="playground-result">
-          <h2>Response</h2>
+          <div className="card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <h2>Response</h2>
+            {result && (
+              <span className={`status-badge ${result.cached ? 'cached' : 'fresh'}`}>
+                {result.cached ? 'Cached' : 'Fresh'}
+              </span>
+            )}
+          </div>
           {result ? (
             <div className="result-content">
               {result.error && (
@@ -155,72 +207,97 @@ export default function Playground() {
               )}
 
               <div className="result-section">
-                <h3>Standard Metadata</h3>
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16">
+                    <path d="M7 7h10M7 12h10M7 17h6" strokeLinecap="round"/>
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  </svg>
+                  Standard Metadata
+                </h3>
                 <dl>
                   <dt>Title</dt>
-                  <dd>{result.standard?.title || '-'}</dd>
+                  <dd>{result.standard?.title || <span className="no-data">Not found</span>}</dd>
                   <dt>Description</dt>
-                  <dd>{result.standard?.description || '-'}</dd>
+                  <dd>{result.standard?.description || <span className="no-data">Not found</span>}</dd>
                   <dt>Author</dt>
-                  <dd>{result.standard?.author || '-'}</dd>
+                  <dd>{result.standard?.author || <span className="no-data">Not found</span>}</dd>
                   <dt>Keywords</dt>
-                  <dd>{result.standard?.keywords || '-'}</dd>
+                  <dd>{result.standard?.keywords || <span className="no-data">Not found</span>}</dd>
                   <dt>Favicon</dt>
                   <dd>
                     {isValidImageUrl(result.standard?.favicon) && (
                       <img src={result.standard.favicon} alt="favicon" className="favicon" />
                     )}
-                    {result.standard?.favicon || '-'}
+                    {result.standard?.favicon || <span className="no-data">Not found</span>}
                   </dd>
                 </dl>
               </div>
 
               <div className="result-section">
-                <h3>OpenGraph</h3>
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16">
+                    <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  OpenGraph
+                </h3>
                 <dl>
                   <dt>Title</dt>
-                  <dd>{result.opengraph?.title || '-'}</dd>
+                  <dd>{result.opengraph?.title || <span className="no-data">Not found</span>}</dd>
                   <dt>Description</dt>
-                  <dd>{result.opengraph?.description || '-'}</dd>
-                  <dt>Image</dt>
-                  <dd>
-                    {isValidImageUrl(result.opengraph?.image) && (
-                      <img src={result.opengraph.image} alt="og:image" className="preview-image" />
-                    )}
-                  </dd>
+                  <dd>{result.opengraph?.description || <span className="no-data">Not found</span>}</dd>
                   <dt>Site Name</dt>
-                  <dd>{result.opengraph?.site_name || '-'}</dd>
+                  <dd>{result.opengraph?.site_name || <span className="no-data">Not found</span>}</dd>
                   <dt>Type</dt>
-                  <dd>{result.opengraph?.type || '-'}</dd>
+                  <dd>{result.opengraph?.type || <span className="no-data">Not found</span>}</dd>
+                  {isValidImageUrl(result.opengraph?.image) && (
+                    <>
+                      <dt>Image</dt>
+                      <dd>
+                        <img src={result.opengraph.image} alt="og:image" className="preview-image" />
+                      </dd>
+                    </>
+                  )}
                 </dl>
               </div>
 
               <div className="result-section">
-                <h3>Twitter Card</h3>
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16">
+                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Twitter Card
+                </h3>
                 <dl>
                   <dt>Card Type</dt>
-                  <dd>{result.twitter?.card || '-'}</dd>
+                  <dd>{result.twitter?.card || <span className="no-data">Not found</span>}</dd>
                   <dt>Title</dt>
-                  <dd>{result.twitter?.title || '-'}</dd>
+                  <dd>{result.twitter?.title || <span className="no-data">Not found</span>}</dd>
                   <dt>Description</dt>
-                  <dd>{result.twitter?.description || '-'}</dd>
-                  <dt>Image</dt>
-                  <dd>
-                    {isValidImageUrl(result.twitter?.image) && (
-                      <img src={result.twitter.image} alt="twitter:image" className="preview-image" />
-                    )}
-                  </dd>
+                  <dd>{result.twitter?.description || <span className="no-data">Not found</span>}</dd>
+                  {isValidImageUrl(result.twitter?.image) && (
+                    <>
+                      <dt>Image</dt>
+                      <dd>
+                        <img src={result.twitter.image} alt="twitter:image" className="preview-image" />
+                      </dd>
+                    </>
+                  )}
                 </dl>
               </div>
 
               {result.custom && Object.keys(result.custom).length > 0 && (
                 <div className="result-section">
-                  <h3>Custom Selectors</h3>
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16">
+                      <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Custom Selectors
+                  </h3>
                   <dl>
                     {Object.entries(result.custom).map(([key, value]) => (
                       <div key={key}>
                         <dt>{key}</dt>
-                        <dd>{value || '-'}</dd>
+                        <dd>{value || <span className="no-data">Not found</span>}</dd>
                       </div>
                     ))}
                   </dl>
@@ -229,19 +306,24 @@ export default function Playground() {
 
               {result.json_ld && result.json_ld.length > 0 && (
                 <div className="result-section">
-                  <h3>JSON-LD Data</h3>
+                  <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="16" height="16">
+                      <path d="M4 6h16M4 12h16M4 18h7" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    JSON-LD Data
+                  </h3>
                   <pre>{JSON.stringify(result.json_ld, null, 2)}</pre>
                 </div>
               )}
-
-              <div className="result-meta">
-                <span className={result.cached ? 'cached' : 'fresh'}>
-                  {result.cached ? 'From Cache' : 'Fresh Fetch'}
-                </span>
-              </div>
             </div>
           ) : (
-            <p className="empty-state">Submit a URL to see the extracted metadata.</p>
+            <div className="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" width="64" height="64">
+                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <p>Ready to extract</p>
+              <span>Enter a URL and click "Extract Metadata" to see results</span>
+            </div>
           )}
         </div>
       </div>
