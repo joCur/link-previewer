@@ -1137,6 +1137,72 @@ td code {
   font-style: italic;
 }
 
+/* cURL Command Section */
+.curl-section {
+  background: linear-gradient(145deg, #0c0f1a 0%, #0f1629 100%);
+  border: 1px solid var(--elevated);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.curl-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--info), transparent);
+  opacity: 0.5;
+}
+
+.curl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.curl-header h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--info);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.curl-header h3 svg {
+  color: var(--info);
+}
+
+.curl-code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--deep);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--elevated);
+  margin: 0;
+  overflow-x: auto;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  color: white;
+  border-color: var(--success);
+}
+
 .playground-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
